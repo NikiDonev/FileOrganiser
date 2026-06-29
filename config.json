@@ -1,0 +1,11 @@
+{
+    "folders" : [
+        "C:/Users/niki/Desktop/testFolder/"],
+    "rules" : [
+        {"wildcard" : "*.mp3", "dest" : "C:/Users/niki/Desktop/testFolder/songs/"},
+        {"wildcard" : "*.pdf", "dest" : "C:/Users/niki/Desktop/testFolder/books/"},
+        {"wildcard" : "*.epub", "dest" : "C:/Users/niki/Desktop/testFolder/books/"},
+        {"wildcard" : "*.docx", "dest" : "C:/Users/niki/Desktop/testFolder/books/"}
+    ]
+
+}
