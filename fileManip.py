@@ -1,7 +1,6 @@
 import os
 import shutil
 import fnmatch
-# import watchdog
 
 
 def validatePath(path: str) -> str:
@@ -53,27 +52,15 @@ def deleteFolder(path: str, recursively = False) -> bool:
     return True
 
 
-
-def searchFile(filename: str, dir: str= "C:/" ):
+def searchFile(filename: str, dir: str= "C:/", files = True, folders = True, rec = True):
     try:
         with os.scandir(dir) as entries:
             for entry in entries:
-                if entry.is_file() and fnmatch.fnmatch(entry.name,filename):
+                if files and entry.is_file() and fnmatch.fnmatch(entry.name,filename):
                     yield entry.path
                 elif entry.is_dir(follow_symlinks=False):
-                    # if fnmatch.fnmatch(entry.name,filename): yield entry.path
-                    yield from searchFile(filename, entry.path)
-                    
-    except PermissionError:
-        pass  
-
-def searchFolder(filename: str, dir: str= "C:/" ):
-    try:
-        with os.scandir(dir) as entries:
-            for entry in entries:
-                if entry.is_dir(follow_symlinks=False):
-                    if fnmatch.fnmatch(entry.name,filename): yield entry.path
-                    yield from searchFile(filename, entry.path)
+                    if folders and fnmatch.fnmatch(entry.name,filename): yield entry.path
+                    if rec: yield from searchFile(filename, entry.path)
                     
     except PermissionError:
         pass  
