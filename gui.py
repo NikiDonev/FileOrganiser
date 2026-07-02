@@ -178,8 +178,13 @@ class OrganiserView(ctk.CTkFrame):
         self.newButton.grid(row=currRow, column=0, padx=10, pady=15, sticky="ns")
 
     def loadConfig(self):
-        with open("config.json") as f:
-            self.config = json.loads(f.read())
+        try:
+            with open("config.json", "r") as f:
+                self.config = json.loads(f.read())
+        except:
+            with open("config.json", "x") as f:
+                f.write("[]")
+                self.config = []
 
         for i, cn in enumerate(self.config):
             self.criteria.append(Criteria(self))
